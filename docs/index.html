@@ -3,219 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TGF Maus Tuning Pack – Browser-Test</title>
+  <title>TGF Maus Tuning Pack – Windows 11 Test</title>
   <style>
-    :root {
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --text: #1d2430;
-      --muted: #5b6573;
-      --on: #2ea043;
-      --off: #c84646;
-      --line: #d7dde5;
-    }
+    :root { --bg:#f4f6f8; --card:#fff; --text:#1d2430; --muted:#5b6573; --line:#d7dde5; --on:#2ea043; --off:#c84646; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 18px 40px;
-    }
-    h1 { margin: 0 0 8px; font-size: 1.7rem; }
-    p, li { line-height: 1.45; }
-    .muted { color: var(--muted); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 16px;
-    }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    button, .btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font: inherit;
-      cursor: pointer;
-      text-decoration: none;
-      color: white;
-      background: #2f6fed;
-    }
-    button.secondary { background: #5b6573; }
-    #pad {
-      margin-top: 12px;
-      width: 100%;
-      height: 420px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      display: block;
-      touch-action: none;
-      cursor: crosshair;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .stat {
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 10px;
-    }
-    .stat strong { display: block; font-size: 1.2rem; }
-    .warn {
-      background: #fff6e8;
-      border: 1px solid #f0d3a0;
-      border-radius: 10px;
-      padding: 12px;
-    }
+    body { margin:0; font-family:"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+    main { max-width: 980px; margin:0 auto; padding:24px 18px 40px; }
+    h1 { margin:0 0 8px; font-size:1.7rem; }
+    p, li { line-height:1.45; }
+    .muted { color:var(--muted); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    button, .btn { border:0; border-radius:8px; padding:10px 14px; font:inherit; cursor:pointer; text-decoration:none; color:#fff; background:#2f6fed; display:inline-block; }
+    button.secondary { background:#5b6573; }
+    button.on { background:var(--on); }
+    button.off { background:var(--off); }
+    #pad { margin-top:12px; width:100%; height:280px; background:#fff; border:1px solid var(--line); border-radius:10px; display:block; touch-action:none; cursor:crosshair; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:12px; }
+    .stat { background:#f8fafc; border-radius:8px; padding:10px; }
+    .stat strong { display:block; font-size:1.2rem; }
+    .warn { background:#fff6e8; border:1px solid #f0d3a0; border-radius:10px; padding:12px; }
+    .ok { color: #146c2e; font-weight:700; }
+    .bad { color: #a12626; font-weight:700; }
+    code { background:#eef2f6; padding:1px 5px; border-radius:4px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>TGF Maus Tuning Pack – Browser-Test</h1>
-    <p class="muted">Hier siehst du direkt im Browser, wie sich deine Maus gerade anfühlt. Den Windows-Fix selbst kann eine Webseite nicht ein- oder ausschalten.</p>
+    <h1>TGF Maus Tuning Pack – Windows 11</h1>
+    <p class="muted">Hier testest du die Maus direkt im Browser, bevor du etwas installierst. Den Windows-Fix selbst kann eine Webseite nicht umschalten. Du kannst ihn aber von hier herunterladen und anwenden.</p>
 
     <div class="warn">
-      Der echte Vergleich <strong>Fix an / Fix aus</strong> geht nur lokal mit
-      <code>Test-MouseFix.ps1</code>, weil Windows die Beschleunigung vor dem Browser anwendet.
-      Diese Seite zeigt den aktuellen Zustand deines PCs.
+      Eine Spur auf dem Bildschirm zeigt den Unterschied nicht. Miss deshalb zweimal dieselbe Handstrecke: einmal langsam, einmal schnell. Wenn der Zeiger beim schnellen Mal deutlich weiter kommt, ist die Windows-Beschleunigung aktiv.
     </div>
 
     <div class="card">
-      <h2>So testest du</h2>
+      <h2>1. Im Browser testen</h2>
       <ol>
-        <li>Fahr mit der Maus langsam von links nach rechts über die Fläche.</li>
-        <li>Fahr dieselbe Strecke danach schnell.</li>
-        <li>Wenn der Fix bzw. eine lineare Maus aktiv ist, kommen beide Bewegungen ähnlich weit.</li>
-        <li>Wenn Windows-Beschleunigung aktiv ist, springt die schnelle Bewegung weiter.</li>
+        <li>Lege die Maus an eine feste Stelle.</li>
+        <li>Klicke <strong>Langsam messen</strong> und schiebe die Maus ein Stück nach rechts.</li>
+        <li>Klicke <strong>Schnell messen</strong> und schiebe die Maus möglichst gleich weit, aber schnell.</li>
       </ol>
       <div class="row">
-        <button id="clearBtn" class="secondary" type="button">Spur löschen</button>
-        <a class="btn" href="https://github.com/AirichDE/TGF-MOUSE-TUNING-PACK-2.0/archive/refs/heads/win11-fix.zip">Windows-11-Paket laden</a>
-        <a class="btn" href="https://github.com/MinersWin/TGF-MOUSE-TUNING-PACK-2.0/pull/3">Pull Request öffnen</a>
+        <button id="slowBtn" class="on" type="button">Langsam messen</button>
+        <button id="fastBtn" class="off" type="button">Schnell messen</button>
+        <button id="stopBtn" class="secondary" type="button">Messung stoppen</button>
+        <button id="clearBtn" class="secondary" type="button">Zurücksetzen</button>
       </div>
-      <canvas id="pad" width="920" height="420"></canvas>
+      <p id="live" class="muted">Noch keine Messung.</p>
+      <canvas id="pad" width="920" height="280"></canvas>
       <div class="stats">
-        <div class="stat">Letztes Tempo<strong id="speed">–</strong></div>
-        <div class="stat">Langsame Strecke<strong id="slowDist">–</strong></div>
-        <div class="stat">Schnelle Strecke<strong id="fastDist">–</strong></div>
-        <div class="stat">Unterschied<strong id="diff">–</strong></div>
+        <div class="stat">Langsam<strong id="slowVal">–</strong></div>
+        <div class="stat">Schnell<strong id="fastVal">–</strong></div>
+        <div class="stat">Faktor<strong id="factorVal">–</strong></div>
       </div>
-      <p id="result" class="muted">Noch keine zwei Vergleichsfahrten gemessen.</p>
+      <p id="result" class="muted">Noch kein Vergleich.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Windows 11 Fix direkt laden</h2>
+      <p>Wähle die Windows-Skalierung. Die Datei setzt die 1:1-Kurve für den aktuellen Benutzer. Danach einmal abmelden oder Windows neu starten.</p>
+      <div class="row">
+        <a class="btn" href="Win11-MouseFix-100.reg">Fix 100% laden</a>
+        <a class="btn" href="Win11-MouseFix-125.reg">Fix 125% laden</a>
+        <a class="btn" href="Win11-MouseFix-150.reg">Fix 150% laden</a>
+        <a class="btn" href="https://github.com/AirichDE/TGF-MOUSE-TUNING-PACK-2.0/archive/refs/heads/win11-fix.zip">Komplettes Win11-Paket</a>
+      </div>
+      <p class="muted">Sofort ohne Neustart: Paket entpacken und <code>Apply-Win11.ps1</code> starten. Den echten An/Aus-Vergleich macht danach <code>Test-MouseFix.ps1</code>.</p>
     </div>
   </main>
   <script>
     const pad = document.getElementById("pad");
     const ctx = pad.getContext("2d");
-    const speedEl = document.getElementById("speed");
-    const slowEl = document.getElementById("slowDist");
-    const fastEl = document.getElementById("fastDist");
-    const diffEl = document.getElementById("diff");
+    const liveEl = document.getElementById("live");
+    const slowEl = document.getElementById("slowVal");
+    const fastEl = document.getElementById("fastVal");
+    const factorEl = document.getElementById("factorVal");
     const resultEl = document.getElementById("result");
+    let measuring = null;
+    let dist = 0;
     let last = null;
-    let stroke = null;
-    let slowDist = null;
-    let fastDist = null;
+    let slow = null;
+    let fast = null;
 
     function resize() {
       const rect = pad.getBoundingClientRect();
       pad.width = Math.max(320, Math.floor(rect.width));
-      pad.height = 420;
-      drawGuide();
-    }
-
-    function drawGuide() {
+      pad.height = 280;
       ctx.clearRect(0, 0, pad.width, pad.height);
-      ctx.strokeStyle = "#d7dde5";
-      ctx.setLineDash([6, 6]);
-      ctx.beginPath();
-      ctx.moveTo(20, pad.height / 2);
-      ctx.lineTo(pad.width - 20, pad.height / 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    function colorFor(speed) {
-      if (speed < 400) return "#2ea043";
-      if (speed < 1200) return "#e0a014";
-      return "#c84646";
     }
 
     function updateResult() {
-      slowEl.textContent = slowDist == null ? "–" : slowDist.toFixed(0) + " px";
-      fastEl.textContent = fastDist == null ? "–" : fastDist.toFixed(0) + " px";
-      if (slowDist == null || fastDist == null) {
-        diffEl.textContent = "–";
+      slowEl.textContent = slow == null ? "–" : Math.round(slow) + " px";
+      fastEl.textContent = fast == null ? "–" : Math.round(fast) + " px";
+      if (slow == null || fast == null || slow <= 0) {
+        factorEl.textContent = "–";
+        resultEl.className = "muted";
+        resultEl.textContent = "Noch kein Vergleich.";
         return;
       }
-      const ratio = fastDist / Math.max(slowDist, 1);
-      diffEl.textContent = ratio.toFixed(2) + "×";
-      if (ratio > 1.25) {
-        resultEl.textContent = "Die schnelle Fahrt war deutlich weiter. Das spricht für aktive Windows-Beschleunigung.";
+      const factor = fast / slow;
+      factorEl.textContent = factor.toFixed(2) + "×";
+      if (factor >= 1.20) {
+        resultEl.className = "bad";
+        resultEl.textContent = "Unterschied sichtbar: die schnelle Bewegung kam weiter. Windows-Beschleunigung ist aktiv.";
       } else {
-        resultEl.textContent = "Langsam und schnell waren ähnlich weit. Das spricht für eine lineare bzw. gefixte Mauskurve.";
+        resultEl.className = "ok";
+        resultEl.textContent = "Kaum Unterschied: langsam und schnell kamen ähnlich weit. Die Maus wirkt linear.";
       }
     }
 
-    pad.addEventListener("pointerdown", (event) => {
-      pad.setPointerCapture(event.pointerId);
-      stroke = { dist: 0, maxSpeed: 0, last: { x: event.offsetX, y: event.offsetY, t: performance.now() } };
-    });
+    function startMeasure(mode) {
+      measuring = mode;
+      dist = 0;
+      last = null;
+      liveEl.textContent = mode === "slow" ? "Messung läuft: langsam dieselbe Strecke schieben." : "Messung läuft: schnell dieselbe Strecke schieben.";
+    }
+
+    function stopMeasure() {
+      if (!measuring) return;
+      if (measuring === "slow") slow = dist;
+      else fast = dist;
+      measuring = null;
+      liveEl.textContent = "Messung gespeichert.";
+      updateResult();
+    }
 
     pad.addEventListener("pointermove", (event) => {
-      const now = performance.now();
-      const point = { x: event.offsetX, y: event.offsetY, t: now };
+      const point = { x: event.offsetX, y: event.offsetY };
       if (last) {
-        const dx = point.x - last.x;
-        const dy = point.y - last.y;
-        const dist = Math.hypot(dx, dy);
-        const dt = Math.max((now - last.t) / 1000, 0.001);
-        const speed = dist / dt;
-        speedEl.textContent = Math.round(speed) + " px/s";
-        ctx.strokeStyle = colorFor(speed);
+        ctx.strokeStyle = measuring === "fast" ? "#c84646" : "#2ea043";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(last.x, last.y);
         ctx.lineTo(point.x, point.y);
         ctx.stroke();
-        if (stroke) {
-          stroke.dist += Math.hypot(event.movementX, event.movementY);
-          stroke.maxSpeed = Math.max(stroke.maxSpeed, speed);
+        if (measuring) {
+          dist += Math.hypot(event.movementX, event.movementY);
+          liveEl.textContent = "Messung läuft: " + Math.round(dist) + " px";
         }
       }
       last = point;
     });
-
-    function endStroke() {
-      if (!stroke) return;
-      if (stroke.maxSpeed < 700) slowDist = stroke.dist;
-      else fastDist = stroke.dist;
-      stroke = null;
-      updateResult();
-    }
-
-    pad.addEventListener("pointerup", endStroke);
     pad.addEventListener("pointerleave", () => { last = null; });
+    document.getElementById("slowBtn").addEventListener("click", () => startMeasure("slow"));
+    document.getElementById("fastBtn").addEventListener("click", () => startMeasure("fast"));
+    document.getElementById("stopBtn").addEventListener("click", stopMeasure);
     document.getElementById("clearBtn").addEventListener("click", () => {
-      slowDist = null;
-      fastDist = null;
-      last = null;
-      stroke = null;
-      speedEl.textContent = "–";
-      resultEl.textContent = "Noch keine zwei Vergleichsfahrten gemessen.";
+      measuring = null; dist = 0; last = null; slow = null; fast = null;
+      liveEl.textContent = "Noch keine Messung.";
       updateResult();
-      drawGuide();
+      resize();
     });
-
     window.addEventListener("resize", resize);
     resize();
   </script>
