@@ -294,11 +294,13 @@ function Enable-MouseFixTestMode {
     $path = 'HKCU:\Control Panel\Mouse'
     Set-MouseRegistryValue -Path $path -Name 'SmoothMouseXCurve' -Value $curves.X -Type Binary
     Set-MouseRegistryValue -Path $path -Name 'SmoothMouseYCurve' -Value $curves.Y -Type Binary
-    Set-MouseRegistryValue -Path $path -Name 'MouseSpeed' -Value '1' -Type String
+    # Windows 11 laedt SmoothMouseX/YCurve erst nach dem Abmelden neu.
+    # Der sofort sichtbare Win11-Fix ist deshalb Beschleunigung aus.
+    Set-MouseRegistryValue -Path $path -Name 'MouseSpeed' -Value '0' -Type String
     Set-MouseRegistryValue -Path $path -Name 'MouseThreshold1' -Value '0' -Type String
     Set-MouseRegistryValue -Path $path -Name 'MouseThreshold2' -Value '0' -Type String
     $sens = [int](Get-ItemProperty $path).MouseSensitivity
-    Apply-MouseSettingsLive -Sensitivity $sens -Acceleration 1 -Threshold1 0 -Threshold2 0
+    Apply-MouseSettingsLive -Sensitivity $sens -Acceleration 0 -Threshold1 0 -Threshold2 0
 }
 
 function Disable-MouseFixTestMode {

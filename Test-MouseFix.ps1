@@ -44,7 +44,7 @@ function Update-Result {
 
 function Set-StatusUi {
     if ($script:FixOn) {
-        $script:StatusLabel.Text = 'FIX AN  -  1:1 Kurve'
+        $script:StatusLabel.Text = 'FIX AN  -  Windows-11-Fix, Beschleunigung aus'
         $script:StatusLabel.ForeColor = [System.Drawing.Color]::FromArgb(20, 120, 40)
         $script:BtnOn.Enabled = $false
         $script:BtnOff.Enabled = $true
@@ -105,7 +105,7 @@ function Stop-Measure {
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'TGF Maus Tuning Pack - Prueffenster'
 $form.StartPosition = 'CenterScreen'
-$form.ClientSize = New-Object System.Drawing.Size(860, 560)
+$form.ClientSize = New-Object System.Drawing.Size(860, 580)
 $form.BackColor = [System.Drawing.Color]::FromArgb(245, 246, 248)
 $form.Font = New-Object System.Drawing.Font('Segoe UI', 10)
 $form.KeyPreview = $true
@@ -118,13 +118,13 @@ $form.Controls.Add($script:StatusLabel)
 
 $hint = New-Object System.Windows.Forms.Label
 $hint.Location = New-Object System.Drawing.Point(22, 54)
-$hint.Size = New-Object System.Drawing.Size(820, 70)
-$hint.Text = "Unterschied siehst du nicht an der Spur, sondern an den Zahlen.`r`n1. Fix an oder aus waehlen.`r`n2. Langsam messen: gleiche Handstrecke langsam schieben, dann Messung stoppen.`r`n3. Schnell messen: dieselbe Handstrecke schnell schieben, dann Messung stoppen."
+$hint.Size = New-Object System.Drawing.Size(820, 86)
+$hint.Text = "Unterschied siehst du nicht an der Spur, sondern an den Zahlen.`r`nFix aus: schnelle Bewegung kommt weiter. Fix an: langsam und schnell bleiben gleich.`r`n1. Fix an oder aus waehlen.`r`n2. Langsam messen: gleiche Handstrecke langsam schieben, dann Messung stoppen.`r`n3. Schnell messen: dieselbe Handstrecke schnell schieben, dann Messung stoppen."
 $form.Controls.Add($hint)
 
 $script:BtnOn = New-Object System.Windows.Forms.Button
 $script:BtnOn.Text = 'Fix an'
-$script:BtnOn.Location = New-Object System.Drawing.Point(22, 132)
+$script:BtnOn.Location = New-Object System.Drawing.Point(22, 148)
 $script:BtnOn.Size = New-Object System.Drawing.Size(120, 38)
 $script:BtnOn.BackColor = [System.Drawing.Color]::FromArgb(46, 160, 67)
 $script:BtnOn.ForeColor = [System.Drawing.Color]::White
@@ -134,7 +134,7 @@ $form.Controls.Add($script:BtnOn)
 
 $script:BtnOff = New-Object System.Windows.Forms.Button
 $script:BtnOff.Text = 'Fix aus'
-$script:BtnOff.Location = New-Object System.Drawing.Point(154, 132)
+$script:BtnOff.Location = New-Object System.Drawing.Point(154, 148)
 $script:BtnOff.Size = New-Object System.Drawing.Size(120, 38)
 $script:BtnOff.BackColor = [System.Drawing.Color]::FromArgb(200, 70, 70)
 $script:BtnOff.ForeColor = [System.Drawing.Color]::White
@@ -144,51 +144,51 @@ $form.Controls.Add($script:BtnOff)
 
 $btnSlow = New-Object System.Windows.Forms.Button
 $btnSlow.Text = 'Langsam messen'
-$btnSlow.Location = New-Object System.Drawing.Point(286, 132)
+$btnSlow.Location = New-Object System.Drawing.Point(286, 148)
 $btnSlow.Size = New-Object System.Drawing.Size(150, 38)
 $btnSlow.Add_Click({ Start-Measure 'slow' })
 $form.Controls.Add($btnSlow)
 
 $btnFast = New-Object System.Windows.Forms.Button
 $btnFast.Text = 'Schnell messen'
-$btnFast.Location = New-Object System.Drawing.Point(448, 132)
+$btnFast.Location = New-Object System.Drawing.Point(448, 148)
 $btnFast.Size = New-Object System.Drawing.Size(150, 38)
 $btnFast.Add_Click({ Start-Measure 'fast' })
 $form.Controls.Add($btnFast)
 
 $btnStop = New-Object System.Windows.Forms.Button
 $btnStop.Text = 'Messung stoppen'
-$btnStop.Location = New-Object System.Drawing.Point(610, 132)
+$btnStop.Location = New-Object System.Drawing.Point(610, 148)
 $btnStop.Size = New-Object System.Drawing.Size(150, 38)
 $btnStop.Add_Click({ Stop-Measure })
 $form.Controls.Add($btnStop)
 
 $script:MeasureLabel = New-Object System.Windows.Forms.Label
-$script:MeasureLabel.Location = New-Object System.Drawing.Point(22, 184)
+$script:MeasureLabel.Location = New-Object System.Drawing.Point(22, 200)
 $script:MeasureLabel.Size = New-Object System.Drawing.Size(810, 24)
 $script:MeasureLabel.Text = 'Noch keine Messung.'
 $form.Controls.Add($script:MeasureLabel)
 
 $script:SlowLabel = New-Object System.Windows.Forms.Label
-$script:SlowLabel.Location = New-Object System.Drawing.Point(22, 220)
+$script:SlowLabel.Location = New-Object System.Drawing.Point(22, 236)
 $script:SlowLabel.Size = New-Object System.Drawing.Size(810, 28)
 $script:SlowLabel.Font = New-Object System.Drawing.Font('Segoe UI', 12, [System.Drawing.FontStyle]::Bold)
 $form.Controls.Add($script:SlowLabel)
 
 $script:FastLabel = New-Object System.Windows.Forms.Label
-$script:FastLabel.Location = New-Object System.Drawing.Point(22, 252)
+$script:FastLabel.Location = New-Object System.Drawing.Point(22, 268)
 $script:FastLabel.Size = New-Object System.Drawing.Size(810, 28)
 $script:FastLabel.Font = New-Object System.Drawing.Font('Segoe UI', 12, [System.Drawing.FontStyle]::Bold)
 $form.Controls.Add($script:FastLabel)
 
 $script:ResultLabel = New-Object System.Windows.Forms.Label
-$script:ResultLabel.Location = New-Object System.Drawing.Point(22, 296)
+$script:ResultLabel.Location = New-Object System.Drawing.Point(22, 312)
 $script:ResultLabel.Size = New-Object System.Drawing.Size(810, 50)
 $script:ResultLabel.Font = New-Object System.Drawing.Font('Segoe UI', 12, [System.Drawing.FontStyle]::Bold)
 $form.Controls.Add($script:ResultLabel)
 
 $script:Pad = New-Object System.Windows.Forms.Panel
-$script:Pad.Location = New-Object System.Drawing.Point(22, 356)
+$script:Pad.Location = New-Object System.Drawing.Point(22, 372)
 $script:Pad.Size = New-Object System.Drawing.Size(816, 150)
 $script:Pad.BackColor = [System.Drawing.Color]::White
 $script:Pad.BorderStyle = 'FixedSingle'
@@ -196,7 +196,7 @@ $form.Controls.Add($script:Pad)
 
 $padHint = New-Object System.Windows.Forms.Label
 $padHint.Text = 'Maus hier oder irgendwo auf dem Bildschirm bewegen. Wichtig ist nur die gleiche Handstrecke.'
-$padHint.Location = New-Object System.Drawing.Point(22, 516)
+$padHint.Location = New-Object System.Drawing.Point(22, 532)
 $padHint.Size = New-Object System.Drawing.Size(810, 28)
 $form.Controls.Add($padHint)
 

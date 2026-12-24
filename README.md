@@ -47,7 +47,7 @@ Die von der Funktion "Zeigergenauigkeit verbessern" verwendete Kurve wird so neu
 ### WIE SIEHT MAN, DASS DER FIX FUNKTIONIERT?
 
 Es kann getestet werden, ob es funktioniert, indem die Funktion "Zeigergenauigkeit verbessern" vorübergehend aktiviert und überprüft wird, wie die Maus reagiert.
-Dafür gibt es das Prüffenster `Test-MouseFix.ps1`: **Fix aus** aktiviert die Windows-Standardkurve, **Fix an** die 1:1-Kurve. Beim Schließen wird der vorherige Mauszustand wiederhergestellt.
+Dafür gibt es das Prüffenster `Test-MouseFix.ps1`: **Fix aus** aktiviert die Windows-Beschleunigung, **Fix an** den sofort wirksamen Windows-11-Fix. Eine Spur zeigt den Unterschied nicht, die Messung langsam gegen schnell schon. Beim Schließen wird der vorherige Mauszustand wiederhergestellt.
 
 Wenn die Option "Zeigergenauigkeit verbessern" deaktiviert wurde, ist der Fix nicht aktiv (er wartet jedoch darauf, bei Bedarf aktiviert zu werden).
 So wie einige Spiele es aktivieren, wenn es nicht gewünscht wird, kann es manuell aktiviert werden, um zu testen, ob das Update ordnungsgemäß funktionierte.
