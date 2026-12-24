@@ -19,7 +19,7 @@ Genau gesagt bedeutet 1-zu-1, dass während des Spiels keine Mauseingaben verwor
 * Fix anwenden
 * Unter Windows 11 alternativ `Apply-Win11.ps1` als Administrator starten
 * Mit `Test-MouseFix.ps1` den Unterschied zwischen Fix an und Fix aus direkt ausprobieren
-* Browser-Test ohne Installation: GitHub Pages des Forks, sobald veröffentlicht
+* Browser-Test ohne Installation: https://airichde.github.io/TGF-MOUSE-TUNING-PACK-2.0/
 * Windows bei Bedarf neu starten, der Fix wird unter Windows 11 sofort per SystemParametersInfo aktiv
 
 - Die 1:1 Reaktion der Maus genießen
