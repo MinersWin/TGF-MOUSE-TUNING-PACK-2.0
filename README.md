@@ -5,9 +5,9 @@ Link zu GitHub: [GitHub](https://github.com/MinersWin/TGF-MOUSE-TUNING-PACK-2.0)
 
 ### WAS IST ES?
 
-DAS TGF MOUSE TUNING PACK ist ein Tool, welches die die Mauszeigerbeschleunigung von Windows 7, 8, 8.1 oder 10 entfernt.
+DAS TGF MOUSE TUNING PACK ist ein Tool, welches die Mauszeigerbeschleunigung von Windows 7, 8, 8.1, 10 und 11 entfernt.
 Es entfernt die Mausbeschleunigung und sorgt dafür, dass es keine Beschleunigung oder Verzögerung der Übertragung gibt.
-Dadurch wird eine 1-zu-1-Maus-zu-Zeiger-Antwort für Windows 7, Windows 8.x oder Windows 10 möglich.
+Dadurch wird eine 1-zu-1-Maus-zu-Zeiger-Antwort für Windows 7, Windows 8.x, Windows 10 und Windows 11 möglich.
 
 Genau gesagt bedeutet 1-zu-1, dass während des Spiels keine Mauseingaben verworfen oder verzögert werden.
 
@@ -17,7 +17,10 @@ Genau gesagt bedeutet 1-zu-1, dass während des Spiels keine Mauseingaben verwor
 * ```TGF Mouse Tuning Pack 2.exe``` ausführen
 * Einstellungen treffen, und auf ```Lets Go``` klicken
 * Fix anwenden
-* Windows Neu-Starten
+* Unter Windows 11 alternativ `Apply-Win11.ps1` als Administrator starten
+* Mit `Test-MouseFix.ps1` den Unterschied zwischen Fix an und Fix aus messen
+* Browser-Test und Windows-11-Download ohne Installation: https://airichde.github.io/TGF-MOUSE-TUNING-PACK-2.0/
+* Windows bei Bedarf neu starten, der Fix wird unter Windows 11 sofort per SystemParametersInfo aktiv
 
 - Die 1:1 Reaktion der Maus genießen
 
@@ -44,6 +47,7 @@ Die von der Funktion "Zeigergenauigkeit verbessern" verwendete Kurve wird so neu
 ### WIE SIEHT MAN, DASS DER FIX FUNKTIONIERT?
 
 Es kann getestet werden, ob es funktioniert, indem die Funktion "Zeigergenauigkeit verbessern" vorübergehend aktiviert und überprüft wird, wie die Maus reagiert.
+Dafür gibt es das Prüffenster `Test-MouseFix.ps1`: **Fix aus** aktiviert die Windows-Beschleunigung, **Fix an** den sofort wirksamen Windows-11-Fix. Eine Spur zeigt den Unterschied nicht, die Messung langsam gegen schnell schon. Beim Schließen wird der vorherige Mauszustand wiederhergestellt.
 
 Wenn die Option "Zeigergenauigkeit verbessern" deaktiviert wurde, ist der Fix nicht aktiv (er wartet jedoch darauf, bei Bedarf aktiviert zu werden).
 So wie einige Spiele es aktivieren, wenn es nicht gewünscht wird, kann es manuell aktiviert werden, um zu testen, ob das Update ordnungsgemäß funktionierte.
