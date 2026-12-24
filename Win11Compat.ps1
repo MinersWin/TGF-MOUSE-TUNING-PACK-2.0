@@ -182,7 +182,6 @@ function Apply-MouseSettingsLive {
     $mouseParams = [int[]]@($Threshold1, $Threshold2, $Acceleration)
     [TgfMouseSpi]::SystemParametersInfo(0x0004, 0, $mouseParams, 3) | Out-Null
     [TgfMouseSpi]::SystemParametersInfo(0x0071, 0, [IntPtr]$Sensitivity, 3) | Out-Null
-    [TgfMouseSpi]::SystemParametersInfo(0x0069, 40, [IntPtr]::Zero, 3) | Out-Null
 }
 
 function Set-MouseRegistryValue {
@@ -246,6 +245,72 @@ function Backup-MouseRegistry {
     & reg.exe export 'HKCU\Control Panel\Mouse' $out /y | Out-Null
     Write-Host "Maus-Registry gesichert: $out"
     return $out
+}
+
+function Get-MouseCurveHex {
+    param([byte[]]$Curve)
+    if (-not $Curve) { return '' }
+    return (($Curve | ForEach-Object { $_.ToString('X2') }) -join '')
+}
+
+function Test-MouseFixActive {
+    $mouse = Get-ItemProperty 'HKCU:\Control Panel\Mouse'
+    $scale = Get-NearestSupportedScale -Scale (Get-DisplayScalePercent)
+    $expected = Get-MouseFixCurves -Scale $scale
+    return ((Get-MouseCurveHex $mouse.SmoothMouseXCurve) -eq (Get-MouseCurveHex $expected.X))
+}
+
+function Get-MouseSettingsSnapshot {
+    $mouse = Get-ItemProperty 'HKCU:\Control Panel\Mouse'
+    return [pscustomobject]@{
+        MouseSensitivity  = [string]$mouse.MouseSensitivity
+        MouseSpeed        = [string]$mouse.MouseSpeed
+        MouseThreshold1   = [string]$mouse.MouseThreshold1
+        MouseThreshold2   = [string]$mouse.MouseThreshold2
+        SmoothMouseXCurve = [byte[]]$mouse.SmoothMouseXCurve
+        SmoothMouseYCurve = [byte[]]$mouse.SmoothMouseYCurve
+        WheelScrollLines  = [string](Get-ItemProperty 'HKCU:\Control Panel\Desktop').WheelScrollLines
+    }
+}
+
+function Restore-MouseSettingsSnapshot {
+    param($Snapshot)
+    if (-not $Snapshot) { return }
+    $path = 'HKCU:\Control Panel\Mouse'
+    Set-MouseRegistryValue -Path $path -Name 'MouseSensitivity' -Value $Snapshot.MouseSensitivity -Type String
+    Set-MouseRegistryValue -Path $path -Name 'MouseSpeed' -Value $Snapshot.MouseSpeed -Type String
+    Set-MouseRegistryValue -Path $path -Name 'MouseThreshold1' -Value $Snapshot.MouseThreshold1 -Type String
+    Set-MouseRegistryValue -Path $path -Name 'MouseThreshold2' -Value $Snapshot.MouseThreshold2 -Type String
+    Set-MouseRegistryValue -Path $path -Name 'SmoothMouseXCurve' -Value $Snapshot.SmoothMouseXCurve -Type Binary
+    Set-MouseRegistryValue -Path $path -Name 'SmoothMouseYCurve' -Value $Snapshot.SmoothMouseYCurve -Type Binary
+    Apply-MouseSettingsLive -Sensitivity ([int]$Snapshot.MouseSensitivity) -Acceleration ([int]$Snapshot.MouseSpeed) -Threshold1 ([int]$Snapshot.MouseThreshold1) -Threshold2 ([int]$Snapshot.MouseThreshold2)
+}
+
+function Enable-MouseFixTestMode {
+    param([int]$Scale = 0)
+    if ($Scale -le 0) { $Scale = Get-DisplayScalePercent }
+    $Scale = Get-NearestSupportedScale -Scale $Scale
+    $curves = Get-MouseFixCurves -Scale $Scale
+    $path = 'HKCU:\Control Panel\Mouse'
+    Set-MouseRegistryValue -Path $path -Name 'SmoothMouseXCurve' -Value $curves.X -Type Binary
+    Set-MouseRegistryValue -Path $path -Name 'SmoothMouseYCurve' -Value $curves.Y -Type Binary
+    Set-MouseRegistryValue -Path $path -Name 'MouseSpeed' -Value '1' -Type String
+    Set-MouseRegistryValue -Path $path -Name 'MouseThreshold1' -Value '0' -Type String
+    Set-MouseRegistryValue -Path $path -Name 'MouseThreshold2' -Value '0' -Type String
+    $sens = [int](Get-ItemProperty $path).MouseSensitivity
+    Apply-MouseSettingsLive -Sensitivity $sens -Acceleration 1 -Threshold1 0 -Threshold2 0
+}
+
+function Disable-MouseFixTestMode {
+    $curves = Get-DefaultMouseCurves
+    $path = 'HKCU:\Control Panel\Mouse'
+    Set-MouseRegistryValue -Path $path -Name 'SmoothMouseXCurve' -Value $curves.X -Type Binary
+    Set-MouseRegistryValue -Path $path -Name 'SmoothMouseYCurve' -Value $curves.Y -Type Binary
+    Set-MouseRegistryValue -Path $path -Name 'MouseSpeed' -Value '1' -Type String
+    Set-MouseRegistryValue -Path $path -Name 'MouseThreshold1' -Value '6' -Type String
+    Set-MouseRegistryValue -Path $path -Name 'MouseThreshold2' -Value '10' -Type String
+    $sens = [int](Get-ItemProperty $path).MouseSensitivity
+    Apply-MouseSettingsLive -Sensitivity $sens -Acceleration 1 -Threshold1 6 -Threshold2 10
 }
 
 function New-MouseRestorePoint {

@@ -18,6 +18,8 @@ Genau gesagt bedeutet 1-zu-1, dass während des Spiels keine Mauseingaben verwor
 * Einstellungen treffen, und auf ```Lets Go``` klicken
 * Fix anwenden
 * Unter Windows 11 alternativ `Apply-Win11.ps1` als Administrator starten
+* Mit `Test-MouseFix.ps1` den Unterschied zwischen Fix an und Fix aus direkt ausprobieren
+* Browser-Test ohne Installation: GitHub Pages des Forks, sobald veröffentlicht
 * Windows bei Bedarf neu starten, der Fix wird unter Windows 11 sofort per SystemParametersInfo aktiv
 
 - Die 1:1 Reaktion der Maus genießen
@@ -45,6 +47,7 @@ Die von der Funktion "Zeigergenauigkeit verbessern" verwendete Kurve wird so neu
 ### WIE SIEHT MAN, DASS DER FIX FUNKTIONIERT?
 
 Es kann getestet werden, ob es funktioniert, indem die Funktion "Zeigergenauigkeit verbessern" vorübergehend aktiviert und überprüft wird, wie die Maus reagiert.
+Dafür gibt es das Prüffenster `Test-MouseFix.ps1`: **Fix aus** aktiviert die Windows-Standardkurve, **Fix an** die 1:1-Kurve. Beim Schließen wird der vorherige Mauszustand wiederhergestellt.
 
 Wenn die Option "Zeigergenauigkeit verbessern" deaktiviert wurde, ist der Fix nicht aktiv (er wartet jedoch darauf, bei Bedarf aktiviert zu werden).
 So wie einige Spiele es aktivieren, wenn es nicht gewünscht wird, kann es manuell aktiviert werden, um zu testen, ob das Update ordnungsgemäß funktionierte.

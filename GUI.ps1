@@ -58,7 +58,7 @@ $ButtonEnglish.Add_Click{(English)}
 
 #Help Button
 $ButtonHelp.Add_Click{
-  Write-Host ""
+ Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File', (Join-Path $PSScriptRoot 'Test-MouseFix.ps1'))
 }
 
 $LabelMain.Add_Click{
