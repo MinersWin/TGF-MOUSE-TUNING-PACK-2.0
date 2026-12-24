@@ -81,8 +81,10 @@ function Set-AdvancedVariables{
         Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "MouseTrails" -Value $SavedMouseTrails -ErrorAction SilentlyContinue
         Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "SmoothMouseXCurve" -Value $SavedSmoothMouseXCurve -ErrorAction SilentlyContinue
         Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "SmoothMouseYCurve" -Value $SavedSmoothMouseYCurve -ErrorAction SilentlyContinue
-        Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "SnapToDefaultButtons" -Value $SavedSnapToDefaultButton -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "SnapToDefaultButton" -Value $SavedSnapToDefaultButton -ErrorAction SilentlyContinue
         Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "SwapMouseButtons" -Value $SavedSwapMouseButtons
+        . (Join-Path (Split-Path $PSScriptRoot -Parent) 'Win11Compat.ps1')
+        Apply-MouseSettingsLive -Sensitivity ([int]$SavedMouseSensitivity) -Acceleration ([int]$SavedMouseSpeed) -Threshold1 ([int]$SavedMouseThreshold1) -Threshold2 ([int]$SavedMouseThreshold2)
     } else {}
 }
 $ButtonAdvancedApply.Add_Click{(Set-AdvancedVariables)}
